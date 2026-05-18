@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>arthur@calebe ~ terminal</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="scanlines"></div>
+  <div class="terminal" id="terminal">
+    <div class="terminal-bar">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+      <span class="bar-title">arthur@calebe: ~</span>
+    </div>
+    <div class="terminal-body" id="output"></div>
+    <div class="input-line">
+      <span class="prompt">arthur@calebe:~$&nbsp;</span>
+      <input type="text" id="cmd-input" autofocus autocomplete="off" spellcheck="false" placeholder="digite 'help'"/>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

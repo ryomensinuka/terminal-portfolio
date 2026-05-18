@@ -1,0 +1,163 @@
+/* ── Variáveis ── */
+:root {
+  --bg:       #0d0d0d;
+  --surface:  #141414;
+  --border:   #2a2a2a;
+  --amber:    #FFD580;
+  --amber-dim:#b89840;
+  --green:    #5af78e;
+  --red:      #ff5c57;
+  --yellow:   #f3f99d;
+  --muted:    #555;
+  --text:     #e0d8c8;
+  --font:     'JetBrains Mono', monospace;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow: hidden;
+}
+
+/* ── Scanlines overlay ── */
+.scanlines {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.08) 2px,
+    rgba(0,0,0,0.08) 4px
+  );
+}
+
+/* ── Terminal window ── */
+.terminal {
+  width: min(820px, 100%);
+  min-height: 520px;
+  max-height: 90vh;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 60px rgba(255,213,128,0.06), 0 0 120px rgba(0,0,0,0.8);
+  animation: fadeIn .4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Top bar ── */
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #1a1a1a;
+  border-bottom: 1px solid var(--border);
+  border-radius: 10px 10px 0 0;
+  user-select: none;
+}
+
+.dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+}
+.dot.red    { background: var(--red); }
+.dot.yellow { background: var(--yellow); }
+.dot.green  { background: var(--green); }
+
+.bar-title {
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: .05em;
+}
+
+/* ── Output area ── */
+.terminal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 22px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.terminal-body::-webkit-scrollbar { width: 5px; }
+.terminal-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+/* ── Output line types ── */
+.line {
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  animation: appear .12s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.line.cmd   { color: var(--amber); }
+.line.info  { color: var(--text); }
+.line.dim   { color: var(--muted); }
+.line.ok    { color: var(--green); }
+.line.warn  { color: var(--yellow); }
+.line.err   { color: var(--red); }
+.line.title { color: var(--amber); font-weight: 700; letter-spacing: .08em; }
+.line.blank { height: 8px; }
+
+/* ── Input line ── */
+.input-line {
+  display: flex;
+  align-items: center;
+  padding: 10px 22px 16px;
+  gap: 0;
+  border-top: 1px solid var(--border);
+}
+
+.prompt {
+  color: var(--amber);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+#cmd-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  caret-color: var(--amber);
+}
+
+#cmd-input::placeholder { color: var(--muted); font-style: italic; }
+
+/* ── Responsivo ── */
+@media (max-width: 480px) {
+  body { font-size: 12px; }
+  .terminal { min-height: 400px; }
+}
