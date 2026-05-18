@@ -1,6 +1,6 @@
 # terminal-portfolio
 
-Portfólio pessoal com interface de terminal interativo. Navegue pelos meus dados como se fosse um terminal de verdade.
+Portfólio pessoal com interface de terminal interativo. Navegue por minhas infos como se fosse um terminal de verdade.
 
 ## Funcionalidades
 
