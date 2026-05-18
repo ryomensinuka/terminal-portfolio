@@ -1,21 +1,21 @@
-# 💻 terminal-portfolio
+# terminal-portfolio
 
 Portfólio pessoal com interface de terminal interativo. Navegue pelos meus dados como se fosse um terminal de verdade.
 
-## ✨ Funcionalidades
+## Funcionalidades
 
 - Interface 100% estilo terminal com efeito scanlines
 - Comandos interativos: `whoami`, `about`, `skills`, `projects`, `contact`, `help`, `clear`
 - Histórico de comandos com seta ↑ ↓
 - Design responsivo
 
-## 🛠️ Tecnologias
+## Tecnologias
 
 - HTML5
 - CSS3 (variáveis, animações, responsivo)
 - JavaScript puro (DOM, eventos, sem frameworks)
 
-## 🚀 Como rodar
+## Como rodar
 
 Sem dependências. Clone e abra o `index.html` no navegador:
 
@@ -35,10 +35,10 @@ terminal-portfolio/
 └── README.md
 ```
 
-## 📸 Preview
+## Preview
 
-> Interface de terminal dark com efeito scanlines, cor âmbar e comandos interativos.
+> Interface de terminal dark com efeito scanlines, cor âmbar e comandos interativos
 
 ---
 
-Feito com ☕ por [Arthur Calebe](https://github.com/ryomensinuka)
+Feito com 💧 por [Arthur Calebe](https://github.com/ryomensinuka)
